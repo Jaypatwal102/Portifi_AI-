@@ -1,16 +1,21 @@
 {
   "name": "portifi_ai",
   "version": "1.0.0",
+  "private": true,
   "description": "Portifi AI is a full-stack web application that allows users to upload their resume and automatically generate a personalized portfolio website using AI.  \r Each user receives a unique public link to share their portfolio with recruiters and companies.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
-    "dev:frontend": "cd client && npm run dev",
-    "dev:backend": "cd server && npm run dev",
+    "dev:frontend": "npm run dev --workspace client",
+    "dev:backend": "npm run dev --workspace server",
     "build": "npm run build:frontend && npm run build:backend",
-    "build:frontend": "cd client && npm run build",
-    "build:backend": "cd server && npm run build",
-    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
-    "db:setup": "cd server && npm run db:generate && npm run db:push"
+    "build:frontend": "npm run build --workspace client",
+    "build:backend": "npm run build --workspace server",
+    "install:all": "npm install --workspaces",
+    "db:setup": "npm run db:generate --workspace server && npm run db:push --workspace server"
   },
   "repository": {
     "type": "git",
