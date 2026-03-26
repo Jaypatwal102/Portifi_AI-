@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../../../client/app/signup/page.tsx"],"sourcesContent":["import React from \"react\";\r\n\r\nexport default function page() {\r\n  return <div></div>;\r\n}\r\n"],"names":[],"mappings":"6LAEe,SAAS,IACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAA,EACV"}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///D:/Projects/Portifi_Ai/client/app/%28dashboard%29/portfolio/page.tsx"],"sourcesContent":["function Portfolio() {\r\n  return <div>Portfolio</div>;\r\n}\r\n\r\nexport default Portfolio;\r\n"],"names":[],"mappings":";;;;;;AAAA,SAAS;IACP,qBAAO,8OAAC;kBAAI;;;;;;AACd;uCAEe"}}]
+}
