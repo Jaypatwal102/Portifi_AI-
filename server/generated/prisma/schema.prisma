@@ -33,13 +33,14 @@ model User {
 }
 
 model Resume {
-  id         String       @id @default(uuid())
-  userId     String
-  fileUrl    String
-  fileType   String // pdf, docx
-  fileHash   String // deduplication + audit
-  status     ResumeStatus
-  uploadedAt DateTime     @default(now())
+  id               String       @id @default(uuid())
+  userId           String
+  originalFilename String
+  fileUrl          String
+  fileType         String // pdf, docx
+  fileHash         String // deduplication + audit
+  status           ResumeStatus
+  uploadedAt       DateTime     @default(now())
 
   user       User              @relation(fields: [userId], references: [id])
   parsedData ResumeParsedData?

@@ -100,7 +100,9 @@ export const PortfolioStatus: typeof $Enums.PortfolioStatus
  * Type-safe database client for TypeScript & Node.js
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Users
  * const users = await prisma.user.findMany()
  * ```
@@ -121,7 +123,9 @@ export class PrismaClient<
    * Type-safe database client for TypeScript & Node.js
    * @example
    * ```
-   * const prisma = new PrismaClient()
+   * const prisma = new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
    * // Fetch zero or more Users
    * const users = await prisma.user.findMany()
    * ```
@@ -201,7 +205,7 @@ export class PrismaClient<
    * ])
    * ```
    * 
-   * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
@@ -360,8 +364,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.3.0
-   * Query Engine version: 9d6ad21cbbceab97458517b147a6a09ff43aa735
+   * Prisma Client JS version: 7.5.0
+   * Query Engine version: 280c870be64f457428992c43c1f6d557fab6e29e
    */
   export type PrismaVersion = {
     client: string
@@ -2718,6 +2722,11 @@ export namespace Prisma {
      * Skip the first `n` Users.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Users.
+     */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
   }
 
@@ -2989,6 +2998,7 @@ export namespace Prisma {
   export type ResumeMinAggregateOutputType = {
     id: string | null
     userId: string | null
+    originalFilename: string | null
     fileUrl: string | null
     fileType: string | null
     fileHash: string | null
@@ -2999,6 +3009,7 @@ export namespace Prisma {
   export type ResumeMaxAggregateOutputType = {
     id: string | null
     userId: string | null
+    originalFilename: string | null
     fileUrl: string | null
     fileType: string | null
     fileHash: string | null
@@ -3009,6 +3020,7 @@ export namespace Prisma {
   export type ResumeCountAggregateOutputType = {
     id: number
     userId: number
+    originalFilename: number
     fileUrl: number
     fileType: number
     fileHash: number
@@ -3021,6 +3033,7 @@ export namespace Prisma {
   export type ResumeMinAggregateInputType = {
     id?: true
     userId?: true
+    originalFilename?: true
     fileUrl?: true
     fileType?: true
     fileHash?: true
@@ -3031,6 +3044,7 @@ export namespace Prisma {
   export type ResumeMaxAggregateInputType = {
     id?: true
     userId?: true
+    originalFilename?: true
     fileUrl?: true
     fileType?: true
     fileHash?: true
@@ -3041,6 +3055,7 @@ export namespace Prisma {
   export type ResumeCountAggregateInputType = {
     id?: true
     userId?: true
+    originalFilename?: true
     fileUrl?: true
     fileType?: true
     fileHash?: true
@@ -3124,6 +3139,7 @@ export namespace Prisma {
   export type ResumeGroupByOutputType = {
     id: string
     userId: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -3151,6 +3167,7 @@ export namespace Prisma {
   export type ResumeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    originalFilename?: boolean
     fileUrl?: boolean
     fileType?: boolean
     fileHash?: boolean
@@ -3163,6 +3180,7 @@ export namespace Prisma {
   export type ResumeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    originalFilename?: boolean
     fileUrl?: boolean
     fileType?: boolean
     fileHash?: boolean
@@ -3174,6 +3192,7 @@ export namespace Prisma {
   export type ResumeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    originalFilename?: boolean
     fileUrl?: boolean
     fileType?: boolean
     fileHash?: boolean
@@ -3185,6 +3204,7 @@ export namespace Prisma {
   export type ResumeSelectScalar = {
     id?: boolean
     userId?: boolean
+    originalFilename?: boolean
     fileUrl?: boolean
     fileType?: boolean
     fileHash?: boolean
@@ -3192,7 +3212,7 @@ export namespace Prisma {
     uploadedAt?: boolean
   }
 
-  export type ResumeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fileUrl" | "fileType" | "fileHash" | "status" | "uploadedAt", ExtArgs["result"]["resume"]>
+  export type ResumeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "originalFilename" | "fileUrl" | "fileType" | "fileHash" | "status" | "uploadedAt", ExtArgs["result"]["resume"]>
   export type ResumeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     parsedData?: boolean | Resume$parsedDataArgs<ExtArgs>
@@ -3213,6 +3233,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
+      originalFilename: string
       fileUrl: string
       fileType: string
       fileHash: string
@@ -3645,6 +3666,7 @@ export namespace Prisma {
   interface ResumeFieldRefs {
     readonly id: FieldRef<"Resume", 'String'>
     readonly userId: FieldRef<"Resume", 'String'>
+    readonly originalFilename: FieldRef<"Resume", 'String'>
     readonly fileUrl: FieldRef<"Resume", 'String'>
     readonly fileType: FieldRef<"Resume", 'String'>
     readonly fileHash: FieldRef<"Resume", 'String'>
@@ -3846,6 +3868,11 @@ export namespace Prisma {
      * Skip the first `n` Resumes.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Resumes.
+     */
     distinct?: ResumeScalarFieldEnum | ResumeScalarFieldEnum[]
   }
 
@@ -4951,6 +4978,11 @@ export namespace Prisma {
      * Skip the first `n` ResumeParsedData.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResumeParsedData.
+     */
     distinct?: ResumeParsedDataScalarFieldEnum | ResumeParsedDataScalarFieldEnum[]
   }
 
@@ -6035,6 +6067,11 @@ export namespace Prisma {
      * Skip the first `n` PortfolioTemplates.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioTemplates.
+     */
     distinct?: PortfolioTemplateScalarFieldEnum | PortfolioTemplateScalarFieldEnum[]
   }
 
@@ -7090,6 +7127,11 @@ export namespace Prisma {
      * Skip the first `n` Tags.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tags.
+     */
     distinct?: TagScalarFieldEnum | TagScalarFieldEnum[]
   }
 
@@ -8146,6 +8188,11 @@ export namespace Prisma {
      * Skip the first `n` PortfolioTemplateTags.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioTemplateTags.
+     */
     distinct?: PortfolioTemplateTagScalarFieldEnum | PortfolioTemplateTagScalarFieldEnum[]
   }
 
@@ -9261,6 +9308,11 @@ export namespace Prisma {
      * Skip the first `n` Portfolios.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Portfolios.
+     */
     distinct?: PortfolioScalarFieldEnum | PortfolioScalarFieldEnum[]
   }
 
@@ -10415,6 +10467,11 @@ export namespace Prisma {
      * Skip the first `n` PortfolioSectionConfigs.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioSectionConfigs.
+     */
     distinct?: PortfolioSectionConfigScalarFieldEnum | PortfolioSectionConfigScalarFieldEnum[]
   }
 
@@ -11474,6 +11531,11 @@ export namespace Prisma {
      * Skip the first `n` PortfolioThemeConfigs.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioThemeConfigs.
+     */
     distinct?: PortfolioThemeConfigScalarFieldEnum | PortfolioThemeConfigScalarFieldEnum[]
   }
 
@@ -12566,6 +12628,11 @@ export namespace Prisma {
      * Skip the first `n` PortfolioPublics.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioPublics.
+     */
     distinct?: PortfolioPublicScalarFieldEnum | PortfolioPublicScalarFieldEnum[]
   }
 
@@ -12814,6 +12881,7 @@ export namespace Prisma {
   export const ResumeScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
+    originalFilename: 'originalFilename',
     fileUrl: 'fileUrl',
     fileType: 'fileType',
     fileHash: 'fileHash',
@@ -13144,6 +13212,7 @@ export namespace Prisma {
     NOT?: ResumeWhereInput | ResumeWhereInput[]
     id?: StringFilter<"Resume"> | string
     userId?: StringFilter<"Resume"> | string
+    originalFilename?: StringFilter<"Resume"> | string
     fileUrl?: StringFilter<"Resume"> | string
     fileType?: StringFilter<"Resume"> | string
     fileHash?: StringFilter<"Resume"> | string
@@ -13156,6 +13225,7 @@ export namespace Prisma {
   export type ResumeOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrder
+    originalFilename?: SortOrder
     fileUrl?: SortOrder
     fileType?: SortOrder
     fileHash?: SortOrder
@@ -13171,6 +13241,7 @@ export namespace Prisma {
     OR?: ResumeWhereInput[]
     NOT?: ResumeWhereInput | ResumeWhereInput[]
     userId?: StringFilter<"Resume"> | string
+    originalFilename?: StringFilter<"Resume"> | string
     fileUrl?: StringFilter<"Resume"> | string
     fileType?: StringFilter<"Resume"> | string
     fileHash?: StringFilter<"Resume"> | string
@@ -13183,6 +13254,7 @@ export namespace Prisma {
   export type ResumeOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
+    originalFilename?: SortOrder
     fileUrl?: SortOrder
     fileType?: SortOrder
     fileHash?: SortOrder
@@ -13199,6 +13271,7 @@ export namespace Prisma {
     NOT?: ResumeScalarWhereWithAggregatesInput | ResumeScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Resume"> | string
     userId?: StringWithAggregatesFilter<"Resume"> | string
+    originalFilename?: StringWithAggregatesFilter<"Resume"> | string
     fileUrl?: StringWithAggregatesFilter<"Resume"> | string
     fileType?: StringWithAggregatesFilter<"Resume"> | string
     fileHash?: StringWithAggregatesFilter<"Resume"> | string
@@ -13774,6 +13847,7 @@ export namespace Prisma {
 
   export type ResumeCreateInput = {
     id?: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -13786,6 +13860,7 @@ export namespace Prisma {
   export type ResumeUncheckedCreateInput = {
     id?: string
     userId: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -13796,6 +13871,7 @@ export namespace Prisma {
 
   export type ResumeUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -13808,6 +13884,7 @@ export namespace Prisma {
   export type ResumeUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -13819,6 +13896,7 @@ export namespace Prisma {
   export type ResumeCreateManyInput = {
     id?: string
     userId: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -13828,6 +13906,7 @@ export namespace Prisma {
 
   export type ResumeUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -13838,6 +13917,7 @@ export namespace Prisma {
   export type ResumeUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -14510,6 +14590,7 @@ export namespace Prisma {
   export type ResumeCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    originalFilename?: SortOrder
     fileUrl?: SortOrder
     fileType?: SortOrder
     fileHash?: SortOrder
@@ -14520,6 +14601,7 @@ export namespace Prisma {
   export type ResumeMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    originalFilename?: SortOrder
     fileUrl?: SortOrder
     fileType?: SortOrder
     fileHash?: SortOrder
@@ -14530,6 +14612,7 @@ export namespace Prisma {
   export type ResumeMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    originalFilename?: SortOrder
     fileUrl?: SortOrder
     fileType?: SortOrder
     fileHash?: SortOrder
@@ -15625,6 +15708,7 @@ export namespace Prisma {
 
   export type ResumeCreateWithoutUserInput = {
     id?: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -15635,6 +15719,7 @@ export namespace Prisma {
 
   export type ResumeUncheckedCreateWithoutUserInput = {
     id?: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -15711,6 +15796,7 @@ export namespace Prisma {
     NOT?: ResumeScalarWhereInput | ResumeScalarWhereInput[]
     id?: StringFilter<"Resume"> | string
     userId?: StringFilter<"Resume"> | string
+    originalFilename?: StringFilter<"Resume"> | string
     fileUrl?: StringFilter<"Resume"> | string
     fileType?: StringFilter<"Resume"> | string
     fileHash?: StringFilter<"Resume"> | string
@@ -15870,6 +15956,7 @@ export namespace Prisma {
 
   export type ResumeCreateWithoutParsedDataInput = {
     id?: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -15881,6 +15968,7 @@ export namespace Prisma {
   export type ResumeUncheckedCreateWithoutParsedDataInput = {
     id?: string
     userId: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -15906,6 +15994,7 @@ export namespace Prisma {
 
   export type ResumeUpdateWithoutParsedDataInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -15917,6 +16006,7 @@ export namespace Prisma {
   export type ResumeUncheckedUpdateWithoutParsedDataInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -16622,6 +16712,7 @@ export namespace Prisma {
 
   export type ResumeCreateManyUserInput = {
     id?: string
+    originalFilename: string
     fileUrl: string
     fileType: string
     fileHash: string
@@ -16641,6 +16732,7 @@ export namespace Prisma {
 
   export type ResumeUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -16651,6 +16743,7 @@ export namespace Prisma {
 
   export type ResumeUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string
@@ -16661,6 +16754,7 @@ export namespace Prisma {
 
   export type ResumeUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    originalFilename?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     fileType?: StringFieldUpdateOperationsInput | string
     fileHash?: StringFieldUpdateOperationsInput | string

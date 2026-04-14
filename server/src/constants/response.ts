@@ -5,4 +5,7 @@ export const MESSAGES = {
     LOGOUT_SUCCESS: "Logged out successfully",
     TOKEN_REFRESH_SUCCESS: "Token refreshed successfully",
   },
+  RESUME: {
+    SAVE_SUCCESS: "Resume saved successfully",
+  },
 };

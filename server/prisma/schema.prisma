@@ -5,7 +5,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 
@@ -37,6 +36,7 @@ model User {
 model Resume {
   id         String   @id @default(uuid())
   userId     String
+  originalFilename String
   fileUrl    String
   fileType   String   // pdf, docx
   fileHash   String   // deduplication + audit

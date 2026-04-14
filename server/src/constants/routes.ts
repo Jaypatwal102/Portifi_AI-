@@ -7,4 +7,8 @@ export const ROUTES = {
     LOGIN: "/login",
     SIGNUP: "/signup",
   },
+  RESUMES: {
+    CREATE: "/resumes",
+    LATEST: "/resumes/latest",
+  },
 };

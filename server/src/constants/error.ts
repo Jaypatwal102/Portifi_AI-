@@ -11,4 +11,10 @@ export const ERROR_MESSAGES = {
     LOGIN_FAILED: "Failed to login user",
     LOGOUT_FAILED: "Failed to logout user",
   },
+  RESUME: {
+    VALIDATION_FAILED: "Invalid resume data",
+    SAVE_FAILED: "Failed to save resume",
+    FETCH_FAILED: "Failed to fetch resume",
+    NOT_FOUND: "Resume not found",
+  },
 };
